@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Dieta Certa Floripa</title>
+    <style>
+        /* ========================================= */
+        /* CSS: O VISUAL DO SITE                     */
+        /* ========================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .calculadora-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        .header h3 {
+            margin: 5px 0 0 0;
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .grupo-input {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Garante que o padding não quebre o layout */
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .resultado-box {
+            display: none; /* Escondido até o botão ser clicado */
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #27ae60;
+            border-radius: 4px;
+        }
+        .resultado-box h4 {
+            margin-top: 0;
+            color: #1abc9c;
+        }
+        .dieta-lista {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        .dica {
+            font-size: 0.9em;
+            color: #555;
+            font-style: italic;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora-container">
+        <div class="header">
+            <h2>Calculadora de IMC</h2>
+            <h3>Dieta Certa Floripa</h3>
+        </div>
+
+        <!-- HTML: A ESTRUTURA -->
+        <div class="grupo-input">
+            <label for="nome">Qual seu nome?</label>
+            <input type="text" id="nome" placeholder="Digite seu nome">
+        </div>
+        <div class="grupo-input">
+            <label for="peso">Qual seu peso (kg)?</label>
+            <input type="number" id="peso" placeholder="Ex: 75.5" step="0.01">
+        </div>
+        <div class="grupo-input">
+            <label for="altura">Qual sua altura (m)?</label>
+            <input type="number" id="altura" placeholder="Ex: 1.75" step="0.01">
+        </div>
+
+        <button onclick="calcular()">Calcular meu IMC</button>
+
+        <!-- Onde o resultado vai aparecer -->
+        <div id="caixaResultado" class="resultado-box">
+            <h4 id="textoImc"></h4>
+            <p id="textoStatus"></p>
+            <hr>
+            <strong>Sugestão de Rotina:</strong>
+            <p id="objetivoDieta"></p>
+            <ul id="listaDieta" class="dieta-lista"></ul>
+            <p id="dicaDieta" class="dica"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: A LÓGICA (O "PYTHON" DO NAVEGADOR) -->
+    <script>
+        function calcular() {
+            // Pegando os valores digitados
+            let nome = document.getElementById('nome').value;
+            let peso = parseFloat(document.getElementById('peso').value);
+            let altura = parseFloat(document.getElementById('altura').value);
+
+            // Validação simples
+            if (nome === "" || isNaN(peso) || isNaN(altura) || altura === 0) {
+                alert("Por favor, preencha todos os campos corretamente!");
+                return;
+            }
+
+            // O Cálculo (a mesma fórmula!)
+            let imc = peso / (altura * altura);
+            
+            // Variáveis para guardar o texto
+            let status = "";
+            let objetivo = "";
+            let refeicoes = [];
+            let dica = "";
+
+            // Avaliação do IMC e Dieta
+            if (imc < 18.5) {
+                status = "abaixo do peso ideal";
+                objetivo = "Objetivo: Ganho de peso saudável (Hipercalórica)";
+                refeicoes = [
+                    "Café da manhã: Vitamina de banana com aveia, pasta de amendoim e pão integral com ovos.",
+                    "Almoço: Arroz, feijão, filé de frango, azeite na salada e purê de batata.",
+                    "Jantar: Macarrão integral com carne moída magra e legumes."
+                ];
+                dica = "Dica: Inclua castanhas, abacate e iogurte natural nos lanches!";
+            } else if (imc >= 18.5 && imc < 25) {
+                status = "no seu peso normal";
+                objetivo = "Objetivo: Manutenção e Saúde Integrada (Normocalórica)";
+                refeicoes = [
+                    "Café da manhã: Pão integral com queijo branco, frutas e café/chá.",
+                    "Almoço: Prato equilibrado (50% salada, 25% proteína magra, 25% carbo complexo).",
+                    "Jantar: Sopa de legumes com frango desfiado ou omelete com vegetais."
+                ];
+                dica = "Dica: Mantenha a hidratação (2L de água) e exercícios regulares.";
+            } else {
+                if (imc >= 25 && imc < 30) status = "com sobrepeso";
+                else if (imc >= 30 && imc < 35) status = "com Obesidade Grau I";
+                else if (imc >= 35 && imc < 40) status = "com Obesidade Grau II";
+                else status = "com Obesidade Grau III (Mórbida)";
+
+                objetivo = "Objetivo: Emagrecimento saudável (Déficit Calórico)";
+                refeicoes = [
+                    "Café da manhã: Ovos mexidos, mamão com chia e café sem açúcar.",
+                    "Almoço: Bastante folhas verdes, legumes no vapor, peixe ou frango grelhado.",
+                    "Jantar: Salada caprese ou filé de peixe com brócolis assado."
+                ];
+                dica = "Dica: Aumente muito a ingestão de fibras e proteínas para gerar saciedade.";
+            }
+
+            // Injetando os textos na tela
+            document.getElementById('textoImc').innerText = "Seu IMC: " + imc.toFixed(2);
+            document.getElementById('textoStatus').innerText = nome + ", a classificação indica que você está " + status + ".";
+            document.getElementById('objetivoDieta').innerText = objetivo;
+            
+            // Montando a lista de refeições
+            let listaHTML = "";
+            for(let i=0; i < refeicoes.length; i++) {
+                listaHTML += "<li>" + refeicoes[i] + "</li>";
+            }
+            document.getElementById('listaDieta').innerHTML = listaHTML;
+            document.getElementById('dicaDieta').innerText = dica;
+
+            // Fazendo a caixa de resultado aparecer
+            document.getElementById('caixaResultado').style.display = "block";
+        }
+    </script>
+</body>
+</html>
